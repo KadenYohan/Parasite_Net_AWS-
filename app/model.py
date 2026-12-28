@@ -18,6 +18,6 @@ def predict(model, image, conf=0.30):
         "counts": dict(Counter(names)),
         "total": len(names),
         "detections": [
-            {"class": n, "confidence": s} for n, s in zip(names, scores)
+            {"class_name": n, "confidence": s} for n, s in zip(names, scores)
         ],
     }

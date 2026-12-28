@@ -21,5 +21,8 @@ def health():
 
 @app.post("/predict")
 def predict_image(file: UploadFile):
-    image = Image.open(file.file).convert("RGB")
+    try:
+        image = Image.open(file.file).convert("RGB")
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid image file")
     return predict(app.state.model, image)
